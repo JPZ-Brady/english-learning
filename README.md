@@ -6,6 +6,10 @@ An offline flashcard app for living and studying in the UK, with spaced repetiti
 AI-generated example sentences and quizzes. Open `学习台.html` in a browser; no server, account or
 network connection is needed. The UI and code comments are in Chinese.
 
+<p align="center"><img src="docs/study-card.png" width="480" alt="A new card in the study view: word, IPA, Chinese meaning, audio buttons and three example sentences with translations"></p>
+
+*A new card in the study view (`学习台.html`, opened straight from the file system).*
+
 ## Features
 
 - **Word bank:** 2,366 distinct words and phrases in 27 themed decks (`deck-parts/`), covering
