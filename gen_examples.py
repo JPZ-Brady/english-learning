@@ -11,7 +11,8 @@ PRICE_OUT = 0.50  # 美元 / 百万输出 token（同上，思考用的 token �
 def load_cards():
     cards = {}
     for f in sorted(glob.glob("deck-parts/*.js")):
-        text = open(f, encoding="utf-8").read()
+        with open(f, encoding="utf-8") as fh:
+            text = fh.read()
         for name, arr in re.findall(r'window\.DECK_PARTS\["([^"]+)"\]\s*=\s*(\[.*?\]);', text, re.S):
             for c in json5.loads(arr):
                 c["deck"] = name

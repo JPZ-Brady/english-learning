@@ -2,6 +2,8 @@
 
 [English](README.md) | 中文
 
+[![tests](https://github.com/JPZ-Brady/english-learning/actions/workflows/tests.yml/badge.svg)](https://github.com/JPZ-Brady/english-learning/actions/workflows/tests.yml)
+
 一个离线运行的背词应用，面向在英国生活和学习的场景，结合间隔重复和 AI 生成的例句与小测验。用浏览器直接打开 `学习台.html` 即可使用，不需要服务器、账号或网络。界面和代码注释均为中文。
 
 <p align="center"><img src="docs/study-card.png" width="480" alt="学习页里的一张新卡"></p>
@@ -22,6 +24,8 @@
 - 每条例句都用到目标词；题目恰好有一个空格和 4 个不同的选项；
 - 空格前后没有重复的词，正确选项与目标词相关；
 - 模型同时返回填好空格的完整句子，代码自行把正确选项填入空格，再逐词比对。
+
+`test_ai_card.py` 为每条规则各准备一张能通过和一张不能通过的卡片（包括下文提到的误判 `pull his weight` 和答非所问的 `turn`），并在每次 CI 运行时用同一套规则重新检查已保存的全部 2,366 张卡片。
 
 **抽查：**随机抽取 20 个词（`抽查.csv`，由 Claude 判分，而非人工），例句词义错误 1/60，翻译错误 0/60，选择题有问题 7/20，主要是某个干扰项填入后同样成立。2,366 个词全部生成一遍，API 费用约 $1.29。
 
@@ -55,18 +59,20 @@
 .\打开学习台-用Edge.bat          # 或者用任意浏览器打开 学习台.html
 
 # 重新生成 AI 例句（环境变量里要有 ANTHROPIC_API_KEY）
-python -m pip install "anthropic>=1.17,<2"
+python -m pip install -r requirements.txt
 python gen_examples.py --deck all --limit 5000 --workers 8
 
 # 重新生成音频
 & '.\生成发音.ps1' --limit 20
 
-# 测试（Node.js）
+# 测试（除语音跟踪外，CI 都会跑）
 node _test_fsrs.js
 node _test_persist.js
 node _test_recap.js
 node _test-bridge.js
-node _test_voice.js 学习台.html
+node _check-all.js
+python -m unittest -v test_ai_card     # AI 卡片校验规则，以及已保存的每张卡是否都能通过；不需要 API Key
+node _test_voice.js 学习台.html        # 打印语音回退过程供人工查看，不判通过/失败
 ```
 
 ## 说明
