@@ -1,4 +1,11 @@
-import os, re, json, glob, random, argparse, datetime, time
+import os
+import re
+import json
+import glob
+import random
+import argparse
+import datetime
+import time
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import anthropic
 import json5
@@ -128,4 +135,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
