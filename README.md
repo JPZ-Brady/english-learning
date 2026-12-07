@@ -2,6 +2,8 @@
 
 English | [中文](README.zh-CN.md)
 
+[![tests](https://github.com/JPZ-Brady/english-learning/actions/workflows/tests.yml/badge.svg)](https://github.com/JPZ-Brady/english-learning/actions/workflows/tests.yml)
+
 An offline flashcard app for living and studying in the UK, with spaced repetition and
 AI-generated example sentences and quizzes. Open `学习台.html` in a browser; no server, account or
 network connection is needed. The UI and code comments are in Chinese.
@@ -32,6 +34,10 @@ Every generated card is checked in code, and cards that fail are regenerated (up
 - no word is repeated around the blank, and the correct option is related to the target word;
 - the model also returns the completed sentence; the code fills the blank itself and compares the
   two word by word.
+
+`test_ai_card.py` gives each rule a card that passes and one that fails, including the false
+rejection (`pull his weight`) and the off-target answer (`turn` for `put the heating on`) described
+below, and checks all 2,366 saved cards against the same rules on every CI run.
 
 **Spot check:** a random sample of 20 words (`抽查.csv`, graded by Claude rather than by a person)
 found 1/60 example sentences with the wrong word sense, 0/60 translation errors, and 7/20 quiz
@@ -80,18 +86,20 @@ All 23 were regenerated with none skipped.
 .\打开学习台-用Edge.bat          # or open 学习台.html in any browser
 
 # regenerate AI examples (needs ANTHROPIC_API_KEY in the environment)
-python -m pip install "anthropic>=1.17,<2"
+python -m pip install -r requirements.txt
 python gen_examples.py --deck all --limit 5000 --workers 8
 
 # regenerate audio
 & '.\生成发音.ps1' --limit 20
 
-# tests (Node.js)
+# tests (CI runs all of these except the voice trace)
 node _test_fsrs.js
 node _test_persist.js
 node _test_recap.js
 node _test-bridge.js
-node _test_voice.js 学习台.html
+node _check-all.js
+python -m unittest -v test_ai_card     # the AI-card checks, and every saved card against them; no API key
+node _test_voice.js 学习台.html        # prints a trace of the voice fallback for reading, no pass/fail
 ```
 
 ## Notes

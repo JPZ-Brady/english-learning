@@ -9,7 +9,14 @@ r"""
     python 生成发音.py --voice en-GB-RyanNeural   # 换成男声
 已经生成过的文件会自动跳过；词库新增了词，再跑一次就只补新的。
 """
-import argparse, asyncio, hashlib, json, os, re, sys, time
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import re
+import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(HERE, 'audio')
@@ -25,17 +32,23 @@ def js_to_json(src):
             q, j, buf = ch, i + 1, []
             while j < n and src[j] != q:
                 if src[j] == '\\':
-                    buf.append(src[j:j + 2]); j += 2; continue
-                buf.append(src[j]); j += 1
+                    buf.append(src[j:j + 2])
+                    j += 2
+                    continue
+                buf.append(src[j])
+                j += 1
             body = ''.join(buf)
             body = body.replace("\\'", "'")            # JS 允许 \'，JSON 不允许
             if q == "'":
                 body = body.replace('"', '\\"')
-            out.append('"' + body + '"'); i = j + 1
+            out.append('"' + body + '"')
+            i = j + 1
         elif src.startswith('//', i):
-            j = src.find('\n', i); i = n if j < 0 else j
+            j = src.find('\n', i)
+            i = n if j < 0 else j
         elif src.startswith('/*', i):
-            j = src.find('*/', i + 2); i = n if j < 0 else j + 2
+            j = src.find('*/', i + 2)
+            i = n if j < 0 else j + 2
         elif ch.isalpha() or ch in '_$':
             j = i
             while j < n and (src[j].isalnum() or src[j] in '_$'):
@@ -51,9 +64,11 @@ def js_to_json(src):
                 k -= 1
             if k >= 0 and out[k] == ',':            # 去掉尾逗号（只在字符串外）
                 del out[k]
-            out.append(ch); i += 1
+            out.append(ch)
+            i += 1
         else:
-            out.append(ch); i += 1
+            out.append(ch)
+            i += 1
     return ''.join(out)
 
 
