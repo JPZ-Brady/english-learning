@@ -1,0 +1,3 @@
+anthropic>=1.17,<2   # gen_examples.py, ai_card.py: AI examples and quizzes
+json5                # gen_examples.py reads the deck files (deck-parts/*.js)
+edge-tts             # 生成发音.py: offline pronunciation audio (生成发音.ps1 checks for it too)
