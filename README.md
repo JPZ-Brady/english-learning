@@ -42,7 +42,8 @@ below, and checks all 2,366 saved cards against the same rules on every CI run.
 **Spot check:** a random sample of 20 words (`抽查.csv`, graded by Claude rather than by a person)
 found 1/60 example sentences with the wrong word sense, 0/60 translation errors, and 7/20 quiz
 questions with a defect, mostly a distractor that also fits the blank. Generating all 2,366 words
-cost about $1.29 in API fees.
+cost about $1.29 in recorded API fees, plus an interrupted run whose cost was not printed (it saved
+96 words, about $0.05 at the rate of the full run).
 
 ## Generation details
 
