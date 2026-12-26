@@ -95,6 +95,56 @@ class CheckTests(unittest.TestCase):
         self.assertIn("不是这个词", ai_card.check(data, sentence))
 
 
+    def test_missing_parts_are_rejected(self):
+        for path, value, message in ((("examples",), SORT_OUT["examples"][:2], "3 条"),
+                                     (("examples", 0, "zh"), "", "空的"),
+                                     (("quiz", "answer"), 4, "0 到 3")):
+            data = json.loads(json.dumps(SORT_OUT))
+            node = data
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            self.assertIn(message, ai_card.check(data, "sort sth out"))
+
+    def test_a_single_word_must_be_in_every_example(self):
+        # the saved card for "mate" had "My flatmate and I always cook dinner together" until 2026-12-26
+        data = card("mate", ["My flatmate and I cook together.", "Cheers, mate!", "I met my best mate here."],
+                    "Thanks for the lift, ____!", ["mate", "soup", "rain", "desk"], 0, "Thanks for the lift, mate!")
+        self.assertIn("没用到这个词", ai_card.check(data, "mate"))
+        data["examples"][0]["en"] = "My mates and I cook together."
+        self.assertEqual(ai_card.check(data, "mate"), "")
+
+    def test_a_single_word_must_be_the_answer(self):
+        # the saved question for "empirical" asked for its opposite until 2026-12-26
+        examples = ["Every claim needs empirical evidence.", "This is an empirical study.", "Empirical data came first."]
+        data = card("empirical", examples,
+                    "The professor said the lecture was too ____ and needed more real-world case studies.",
+                    ["literary", "historical", "empirical", "theoretical"], 3,
+                    "The professor said the lecture was too theoretical and needed more real-world case studies.")
+        self.assertIn("不是这个词", ai_card.check(data, "empirical"))
+        good = card("empirical", examples, "A theory needs ____ evidence.",
+                    ["empirical", "fictional", "musical", "edible"], 0, "A theory needs empirical evidence.")
+        self.assertEqual(ai_card.check(good, "empirical"), "")
+
+    def test_a_whole_sentence_must_share_a_word_with_every_example(self):
+        # one of the saved examples for "what do you do?" only described the question, until 2026-12-26
+        sentence = "What time do you close?"
+        data = card(sentence, ["What time do you close today?", "Excuse me, when do you close?", "I asked them, 'What time do you close?'"],
+                    "I phoned the shop and asked: ____", [sentence, "Where are you?", "Who is it?", "How much is it?"], 0,
+                    f"I phoned the shop and asked: {sentence}")
+        self.assertEqual(ai_card.check(data, sentence), "")
+        data["examples"][1]["en"] = "The shop shuts at six on Sundays."
+        self.assertIn("没用到这个词", ai_card.check(data, sentence))
+
+    def test_other_forms_of_a_single_word_count_as_the_word(self):
+        for word, form in (("throw", "threw"), ("foot", "feet"), ("matrix", "matrices"), ("reps", "rep"),
+                           ("annotation", "annotating"), ("quantisation", "quantised"), ("loaf", "loaves")):
+            self.assertTrue(ai_card.related(word, [form]), f"{word} / {form}")
+        for word, other in (("empirical", "theoretical"), ("report", "submit"), ("ballot", "vote"), ("mate", "flatmate"),
+                            ("deadline", "dead"), ("landlord", "landed"), ("supervisor", "supermarket"), ("report", "repeat")):
+            self.assertFalse(ai_card.related(word, [other]), f"{word} / {other}")
+
+
 class SavedDataTests(unittest.TestCase):
     """The examples shipped in ai-examples.json must still pass the checks they were generated under."""
 
