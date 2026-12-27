@@ -29,21 +29,37 @@ network connection is needed. The UI and code comments are in Chinese.
 
 Every generated card is checked in code, and cards that fail are regenerated (up to 3 attempts):
 
-- each example sentence uses the target word; the question has exactly one blank and four
-  distinct options;
-- no word is repeated around the blank, and the correct option is related to the target word;
+- each example sentence uses the target. How strictly depends on the entry: a single word (958 entries)
+  must appear in some form; a short phrase (1,081) must appear with every word except its first (usually
+  the verb) and placeholders such as `sb` or `it`; the other 327 (whole sentences, "A / B" pairs,
+  capitalised or long phrases, phrases that open like a sentence, such as `let down`, and phrases with
+  only one word to check, such as `help yourself`) only need one of their words;
+- the question has exactly one blank and four distinct options, and no word is repeated around the
+  blank;
+- the correct option looks like a form of the target word, or contains a word of the target phrase;
 - the model also returns the completed sentence; the code fills the blank itself and compares the
   two word by word.
 
-`test_ai_card.py` gives each rule a card that passes and one that fails, including the false
+These rules check form, not quality. Word forms are recognised by their first letters, so a look-alike can
+pass (`ballet` for `ballot`), and no rule can tell whether a sentence is natural or whether a distractor
+also fits (see [Limitations](#limitations)).
+
+The rules for single words and for the 327 other entries date from 2026-12-26. Before that, these 1,285
+cards skipped the example check, and for single words the correct option was not compared with the
+target. The new rules rejected 14 saved cards: 4 had an example without the word, and 10 had a question
+whose answer was another word (for `empirical` it was "theoretical"). Those examples and questions were
+replaced, along with the weak questions of 2 of the 4; Claude wrote the new ones too, without another API
+run.
+
+`test_ai_card.py` tests the rules on cards that should pass and cards that should fail, including the false
 rejection (`pull his weight`) and the off-target answer (`turn` for `put the heating on`) described
 below, and checks all 2,366 saved cards against the same rules on every CI run.
 
-**Spot check:** a random sample of 20 words (`抽查.csv`, graded by Claude rather than by a person)
-found 1/60 example sentences with the wrong word sense, 0/60 translation errors, and 7/20 quiz
-questions with a defect, mostly a distractor that also fits the blank. Generating all 2,366 words
-cost about $1.29 in recorded API fees, plus an interrupted run whose cost was not printed (it saved
-96 words, about $0.05 at the rate of the full run).
+**Spot check (2026-10-25):** a random sample of 20 words (`抽查.csv`, graded by Claude rather than by a
+person; none of them is among the 14 cards above) found 1/60 example sentences with the wrong word
+sense, 0/60 translation errors, and 7/20 quiz questions with a defect, mostly a distractor that also
+fits the blank. Generating all 2,366 words cost about $1.29 in recorded API fees, plus an interrupted
+run whose cost was not printed (it saved 96 words, about $0.05 at the rate of the full run).
 
 ## Generation details
 

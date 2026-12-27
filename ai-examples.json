@@ -1021,8 +1021,8 @@
     "zh": "我在 Sainsbury's 超市街边买了一袋冷冻豌豆。"
    },
    {
-    "en": "After a long winter walk, my hands were so cold that I held them near the heater.",
-    "zh": "冬天长时间散步后，我的手冷得厉害，于是我把它们靠近暖气。"
+    "en": "We live on frozen vegetables in our student house because they are cheap and last for months.",
+    "zh": "我们合租的学生公寓里天天吃冷冻蔬菜，因为便宜，又能放好几个月。"
    },
    {
     "en": "Please keep the frozen pizza in the freezer until you are ready to cook it.",
@@ -1041,7 +1041,7 @@
    "answer_sentence": "I always keep some frozen vegetables in the freezer for quick dinners in my tiny flat."
   },
   "zh": "冷冻的",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "loyalty card": {
   "examples": [
@@ -2504,7 +2504,7 @@
     "zh": "我在大学图书馆注册时，工作人员询问了我的全名和姓。"
    },
    {
-    "en": "Many British people are surprised that in China the family name comes before the given name.",
+    "en": "Many British people are surprised that in China the surname comes before the given name.",
     "zh": "许多英国人很惊讶，在中国姓氏是放在名字前面的。"
    }
   ],
@@ -2520,7 +2520,7 @@
    "answer_sentence": "In the UK, you usually write your surname last on official forms, after your first name."
   },
   "zh": "姓（= last name / family name）",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "What can I get you?": {
   "examples": [
@@ -3060,18 +3060,18 @@
    }
   ],
   "quiz": {
-   "question": "I need to ____ an appointment with the doctor before my visa renewal.",
+   "question": "I rang the GP surgery to book an ____ for Tuesday morning.",
    "options": [
-    "break",
-    "keep",
-    "make",
-    "take"
+    "apartment",
+    "assignment",
+    "appointment",
+    "argument"
    ],
    "answer": 2,
-   "answer_sentence": "I need to make an appointment with the doctor before my visa renewal."
+   "answer_sentence": "I rang the GP surgery to book an appointment for Tuesday morning."
   },
   "zh": "预约",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "GP": {
   "examples": [
@@ -25970,18 +25970,18 @@
    }
   ],
   "quiz": {
-   "question": "In his thesis proposal, Tom ____ a new framework for analysing student well-being at UK universities.",
+   "question": "The paper proposes a new ____ for comparing how universities support international students.",
    "options": [
-    "cooked",
-    "borrowed",
-    "proposed",
-    "forgot"
+    "roommate",
+    "framework",
+    "deadline",
+    "weekend"
    ],
-   "answer": 2,
-   "answer_sentence": "In his thesis proposal, Tom proposed a new framework for analysing student well-being at UK universities."
+   "answer": 1,
+   "answer_sentence": "The paper proposes a new framework for comparing how universities support international students."
   },
   "zh": "学术名词：框架；常与propose搭配",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "hence": {
   "examples": [
@@ -26202,18 +26202,18 @@
    }
   ],
   "quiz": {
-   "question": "The professor said the lecture was too ____ and needed more real-world case studies.",
+   "question": "Her argument sounds convincing, but without ____ evidence from real data nobody will accept it.",
    "options": [
-    "literary",
-    "historical",
-    "empirical",
-    "theoretical"
+    "fictional",
+    "grammatical",
+    "accidental",
+    "empirical"
    ],
    "answer": 3,
-   "answer_sentence": "The professor said the lecture was too theoretical and needed more real-world case studies."
+   "answer_sentence": "Her argument sounds convincing, but without empirical evidence from real data nobody will accept it."
   },
   "zh": "学术形容词：实证的；与理论相对",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "novel": {
   "examples": [
@@ -30262,18 +30262,18 @@
    }
   ],
   "quiz": {
-   "question": "The professor asked us to ____ a 2,000-word essay on climate policy by next Monday.",
+   "question": "After the lab experiment, each group has to write a ____ of about 1,500 words explaining its results.",
    "options": [
-    "submit",
     "report",
-    "forgive",
-    "borrow"
+    "recipe",
+    "receipt",
+    "melody"
    ],
    "answer": 0,
-   "answer_sentence": "The professor asked us to submit a 2,000-word essay on climate policy by next Monday."
+   "answer_sentence": "After the lab experiment, each group has to write a report of about 1,500 words explaining its results."
   },
   "zh": "报告",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "word count": {
   "examples": [
@@ -30958,18 +30958,18 @@
    }
   ],
   "quiz": {
-   "question": "If you miss the deadline for the coursework, the university will ____ a penalty on your mark.",
+   "question": "If you hand in the coursework a day late, you will get a five-mark ____.",
    "options": [
-    "suggest",
-    "borrow",
-    "impose",
-    "enjoy"
+    "holiday",
+    "recipe",
+    "penalty",
+    "journey"
    ],
    "answer": 2,
-   "answer_sentence": "If you miss the deadline for the coursework, the university will impose a penalty on your mark."
+   "answer_sentence": "If you hand in the coursework a day late, you will get a five-mark penalty."
   },
   "zh": "扣分",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "distinction": {
   "examples": [
@@ -30987,18 +30987,18 @@
    }
   ],
   "quiz": {
-   "question": "After months of hard work in the library, Li Wei was delighted to ____ a distinction for his dissertation.",
+   "question": "An average of 70 or above means you graduate with a ____, the highest grade for a master's degree.",
    "options": [
-    "lose",
-    "earn",
-    "skip",
-    "borrow"
+    "destination",
+    "distinction",
+    "detention",
+    "description"
    ],
    "answer": 1,
-   "answer_sentence": "After months of hard work in the library, Li Wei was delighted to earn a distinction for his dissertation."
+   "answer_sentence": "An average of 70 or above means you graduate with a distinction, the highest grade for a master's degree."
   },
   "zh": "优秀（70分以上）",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "fail": {
   "examples": [
@@ -31264,8 +31264,8 @@
  "mate": {
   "examples": [
    {
-    "en": "My flatmate and I always cook dinner together on Sunday nights.",
-    "zh": "我和室友每周日晚上都一起做晚饭。"
+    "en": "My mate Tom and I always cook dinner together on Sunday nights.",
+    "zh": "我和哥们汤姆每个周日晚上都一起做饭。"
    },
    {
     "en": "Thanks for helping me with the essay, mate, I owe you a pint.",
@@ -31277,18 +31277,18 @@
    }
   ],
   "quiz": {
-   "question": "We have been ____ since we shared a kitchen in our first year at Leeds.",
+   "question": "Cheers for the lift, ____! See you at the pub tonight.",
    "options": [
-    "mates",
-    "rivals",
-    "tutors",
-    "neighbours"
+    "rent",
+    "mate",
+    "exam",
+    "soup"
    ],
-   "answer": 0,
-   "answer_sentence": "We have been mates since we shared a kitchen in our first year at Leeds."
+   "answer": 1,
+   "answer_sentence": "Cheers for the lift, mate! See you at the pub tonight."
   },
   "zh": "朋友；哥们（英式高频称呼）",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "resit": {
   "examples": [
@@ -39397,18 +39397,18 @@
    }
   ],
   "quiz": {
-   "question": "After I reported the error, the IT department ____ a new ticket for it.",
+   "question": "Open a ____ in Jira before you start fixing the bug, so the team can track the work.",
    "options": [
-    "raised",
-    "cancelled",
-    "fixed",
-    "delayed"
+    "kettle",
+    "sandwich",
+    "passport",
+    "ticket"
    ],
-   "answer": 0,
-   "answer_sentence": "After I reported the error, the IT department raised a new ticket for it."
+   "answer": 3,
+   "answer_sentence": "Open a ticket in Jira before you start fixing the bug, so the team can track the work."
   },
   "zh": "任务单",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "spin up": {
   "examples": [
@@ -55202,18 +55202,18 @@
    }
   ],
   "quiz": {
-   "question": "Our postgraduate society had to ____ its spending after the university reduced its grant.",
+   "question": "The government will explain how it plans to raise and spend money in this year's ____.",
    "options": [
-    "look forward",
-    "pick up",
-    "hand in",
-    "cut back"
+    "budget",
+    "bucket",
+    "barbecue",
+    "bracelet"
    ],
-   "answer": 3,
-   "answer_sentence": "Our postgraduate society had to cut back its spending after the university reduced its grant."
+   "answer": 0,
+   "answer_sentence": "The government will explain how it plans to raise and spend money in this year's budget."
   },
   "zh": "财政预算",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "austerity": {
   "examples": [
@@ -55666,18 +55666,18 @@
    }
   ],
   "quiz": {
-   "question": "Everyone in our seminar group was asked to ____ for the class representative yesterday.",
+   "question": "Fold your ____ paper in half and put it in the box at the polling station.",
    "options": [
-    "votes",
-    "vote",
-    "voted",
-    "voting"
+    "ballet",
+    "wallet",
+    "ballot",
+    "carrot"
    ],
-   "answer": 1,
-   "answer_sentence": "Everyone in our seminar group was asked to vote for the class representative yesterday."
+   "answer": 2,
+   "answer_sentence": "Fold your ballot paper in half and put it in the box at the polling station."
   },
   "zh": "投票；选票",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "policy": {
   "examples": [
@@ -59552,18 +59552,18 @@
    }
   ],
   "quiz": {
-   "question": "After five hours of hiking in the rain, our group finally ____ the top of Snowdon.",
+   "question": "It took us five hours to climb from the car park to the ____, where we could see the whole of Snowdonia.",
    "options": [
-    "summited",
-    "climbed",
-    "reached",
-    "crossed"
+    "basement",
+    "summit",
+    "subway",
+    "seminar"
    ],
-   "answer": 2,
-   "answer_sentence": "After five hours of hiking in the rain, our group finally reached the top of Snowdon."
+   "answer": 1,
+   "answer_sentence": "It took us five hours to climb from the car park to the summit, where we could see the whole of Snowdonia."
   },
   "zh": "山顶；登顶",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "extra time": {
   "examples": [
@@ -60881,12 +60881,12 @@
     "zh": "我很担心该怎么回答，因为在英国，“你是做什么的？”往往透露的是你的出身背景，而不只是工作。"
    },
    {
-    "en": "My English flatmate laughed when I answered honestly that I was a PhD student, and told me that I didn't need to explain my life story.",
-    "zh": "我老实回答说自己是博士生，英国室友笑了，还告诉我不需要把自己的人生经历全讲一遍。"
+    "en": "When my flatmate's dad asked me 'What do you do?', I told him honestly that I was a PhD student.",
+    "zh": "室友的爸爸问我“你是做什么的”，我老实告诉他我是博士生。"
    }
   ],
   "quiz": {
-   "question": "At a garden party in Cambridge, a stranger looked at my accent and my shoes, then asked me: ____",
+   "question": "At a party in Cambridge a stranger asks: \"____\" You answer: \"I'm a nurse at the local hospital.\"",
    "options": [
     "How do you do?",
     "Where are you from?",
@@ -60894,10 +60894,10 @@
     "What do you study?"
    ],
    "answer": 2,
-   "answer_sentence": "At a garden party in Cambridge, a stranger looked at my accent and my shoes, then asked me: What do you do?"
+   "answer_sentence": "At a party in Cambridge a stranger asks: \"What do you do?\" You answer: \"I'm a nurse at the local hospital.\""
   },
   "zh": "你是做什么的（其实是在问阶级）",
-  "date": "2026-10-25"
+  "date": "2026-12-26"
  },
  "matriculation": {
   "examples": [

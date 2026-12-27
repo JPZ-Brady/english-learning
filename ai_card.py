@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import anthropic
 
@@ -98,16 +99,45 @@ def has(token, ws):
     # prefix match, so "refund" also accepts "refunds"
     return any(w.startswith(stem(token)) for w in ws)
 
+# forms that share too few letters with the word for related() to see
+IRREGULAR = {
+    "bear": "bore", "begin": "began", "blow": "blew", "break": "broke", "bring": "brought", "buy": "bought",
+    "catch": "caught", "choose": "chose", "do": "did done", "draw": "drew", "drink": "drank", "drive": "drove",
+    "eat": "ate", "fall": "fell", "feel": "felt", "fight": "fought", "find": "found", "fly": "flew",
+    "foot": "feet", "freeze": "froze", "get": "got", "give": "gave", "go": "went", "goose": "geese",
+    "grow": "grew", "half": "halves", "hang": "hung", "hold": "held", "keep": "kept", "kneel": "knelt",
+    "know": "knew", "lead": "led", "leave": "left", "loaf": "loaves", "man": "men", "mouse": "mice",
+    "person": "people", "ride": "rode", "ring": "rang", "rise": "rose", "rollback": "rolled", "run": "ran", "say": "said", "see": "saw", "seek": "sought",
+    "sell": "sold", "shake": "shook", "sing": "sang", "sink": "sank", "sit": "sat", "sleep": "slept",
+    "speak": "spoke", "stand": "stood", "steal": "stole", "stick": "stuck", "strike": "struck", "swear": "swore",
+    "sweep": "swept", "swim": "swam", "take": "took", "teach": "taught", "tear": "tore", "tell": "told",
+    "think": "thought", "throw": "threw", "tooth": "teeth", "wake": "woke", "wear": "wore", "win": "won",
+    "withdraw": "withdrew", "woman": "women", "write": "wrote",
+}
+
+def related(token, ws):
+    # looser than has(): a word that shares more than half of the letters from the start, so "matrix" also
+    # accepts "matrices" and "annotation" accepts "annotating". A look-alike still passes ("ballet" for
+    # "ballot"); it only has to reject a word that is something else altogether.
+    keep = max(4, len(token) // 2 + 1)
+    return has(token, ws) or any(
+        w in IRREGULAR.get(token, "").split() or w.rstrip("s") == token.rstrip("s")
+        or len(os.path.commonprefix([token, w])) >= keep for w in ws)
+
 def check(data, word=""):
+    cw = content(word)
     ex = data.get("examples")
     if not isinstance(ex, list) or len(ex) != 3:
         return "examples 不是 3 条"
     for e in ex:
         if not e.get("en") or not e.get("zh"):
             return "有例句的 en 或 zh 是空的"
-        missing = [t for t in particles(word) if not has(t, words(e["en"].translate(QUOTES)))]
+        ew = words(e["en"].translate(QUOTES))
+        missing = [t for t in particles(word) if not has(t, ew)]
         if missing:
             return f"有例句没用到这个短语（缺 {' '.join(missing)}）"
+        if cw and not any(related(t, ew) for t in cw):
+            return "有例句没用到这个词"
     q = data["quiz"]
     if q["question"].count("____") != 1:
         return "题目里的 ____ 不是正好一个"
@@ -128,8 +158,7 @@ def check(data, word=""):
         return f"空格后面紧跟的 {aw[0]} 在正确选项里已经有了"
     if rw and bw and bw[-1] == rw[0]:
         return f"空格前面紧挨的 {bw[-1]} 在正确选项里已经有了"
-    cw = content(word)
-    if len(cw) > 1 and not any(has(t, rw) for t in cw):
+    if cw and not any((has if len(cw) > 1 else related)(t, rw) for t in cw):
         return "正确选项看起来不是这个词"
     return ""
 
